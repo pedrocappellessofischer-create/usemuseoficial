@@ -9,7 +9,7 @@ export default function Abertura() {
             A calça de mototurismo <em>feita para mulheres.</em>
           </h1>
           <p className="abertura-sub">
-            Testada na garupa e pilotando, com proteção que vai ser ensaiada pela norma europeia EN 17092
+            Pensada para a garupa e para quem pilota, com proteção que vai ser ensaiada pela norma europeia EN 17092
             e um caimento que entra no restaurante com você.
           </p>
           <div className="abertura-acoes">

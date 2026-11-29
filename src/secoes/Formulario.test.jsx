@@ -26,6 +26,17 @@ describe('Formulario', () => {
     expect(fetchImpl).not.toHaveBeenCalled()
   })
 
+  it('o foco vai para o primeiro campo com erro já ligado à mensagem', async () => {
+    const user = userEvent.setup()
+    render(<Formulario endpoint={endpoint} fetchImpl={vi.fn()} />)
+    const nome = screen.getByLabelText(/^nome/i)
+    let descritoAoFocar = null
+    nome.addEventListener('focus', () => { descritoAoFocar = nome.getAttribute('aria-describedby') })
+    await user.click(screen.getByRole('button', { name: /entrar na lista/i }))
+    expect(nome).toHaveFocus()
+    expect(descritoAoFocar).toBe('nome-erro')
+  })
+
   it('envio válido desabilita o botão, manda um POST só e agradece', async () => {
     const user = userEvent.setup()
     let liberar

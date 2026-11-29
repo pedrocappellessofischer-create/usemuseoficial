@@ -27,5 +27,4 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_branch: publicar
           publish_dir: ./dist
-          force_orphan: true
           commit_message: 'publicar: ${{ github.sha }}'

@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { enviar, normalizar, validar } from '../lib/inscricao'
 
 const VAZIO = { nome: '', email: '', whatsapp: '', cidade: '', perfil: '', consentimento: false, site: '' }
@@ -33,6 +33,16 @@ export default function Formulario({ endpoint = import.meta.env.VITE_ENDPOINT, f
   const [erros, setErros] = useState({})
   const [estado, setEstado] = useState('pronto') // pronto | enviando | feito | repetido | falhou
   const enviando = useRef(false)
+  const [focar, setFocar] = useState(0)
+
+  // Foca o primeiro campo com erro depois que as mensagens já estão na tela,
+  // para o leitor de tela anunciar o erro junto com o campo.
+  useEffect(() => {
+    if (!focar) return
+    const primeiro = ['nome', 'email', 'whatsapp', 'cidade', 'perfil', 'consentimento'].find((c) => erros[c])
+    if (primeiro) document.getElementById(primeiro === 'perfil' ? 'perfil-pilota' : primeiro)?.focus()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [focar])
 
   const muda = (campo) => (e) => {
     const v = e.target.type === 'checkbox' ? e.target.checked : e.target.value
@@ -47,8 +57,7 @@ export default function Formulario({ endpoint = import.meta.env.VITE_ENDPOINT, f
     const r = validar(n)
     if (!r.ok) {
       setErros(r.erros)
-      const primeiro = ['nome', 'email', 'whatsapp', 'cidade', 'perfil', 'consentimento'].find((c) => r.erros[c])
-      document.getElementById(primeiro === 'perfil' ? 'perfil-pilota' : primeiro)?.focus()
+      setFocar((n) => n + 1)
       return
     }
     enviando.current = true

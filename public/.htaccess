@@ -15,3 +15,6 @@ RewriteRule ^ https://usemuseoficial.com%{REQUEST_URI} [L,R=301]
     Header set Cache-Control "no-cache"
   </FilesMatch>
 </IfModule>
+
+# A pasta .git (quando a Hostinger puxa pelo Git) nunca pode ser baixada.
+RedirectMatch 404 /\.git

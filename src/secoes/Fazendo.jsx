@@ -3,13 +3,13 @@ const CARTOES = [
     relevo: 'objeto-03-dois-picos',
     titulo: 'Modelagem feita no corpo dela',
     texto:
-      'Os moldes são provados sentada, na garupa e pilotando. Os protótipos rodam em viagens reais com mulheres da comunidade antes de virar lote.',
+      'Os moldes vão ser provados sentada, na garupa e pilotando. Os protótipos vão rodar em viagens reais com mulheres da comunidade antes de virar lote.',
   },
   {
     relevo: 'objeto-04-encosta',
     titulo: 'Proteção com número',
     texto:
-      'A calça vai ser ensaiada pela norma europeia EN 17092, e a classe vai estar na etiqueta. Protetores de joelho e quadril nível 2 (EN 1621-1), removíveis.',
+      'A calça vai ser ensaiada pela norma europeia EN 17092, e a classe vai estar na etiqueta. Os protetores de joelho e quadril vão ser removíveis, de nível 2 pela EN 1621-1.',
   },
   {
     relevo: 'objeto-05-chapada',
