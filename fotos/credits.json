@@ -1,0 +1,104 @@
+{
+ "note": "Credits for the photographs in this folder: photos.mjs credits prints the footer block for the ones the pages use.",
+ "photos": [
+  {
+   "file": "photo-f114685529-960.jpg",
+   "files": [
+    "photo-f114685529-500.jpg",
+    "photo-f114685529-960.jpg"
+   ],
+   "id": "f114685529",
+   "alt": "03 Gran Canaria adventure - motorcycle tour of Gran Canaria island, Spain",
+   "by": "Marek Ślusarczyk ( Tupungato ) Photo portfolio",
+   "licence": "CC BY 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:03_Gran_Canaria_adventure_-_motorcycle_tour_of_Gran_Canaria_island,_Spain.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f58389637-500.jpg",
+   "files": [
+    "photo-f58389637-500.jpg"
+   ],
+   "id": "f58389637",
+   "alt": "Estrada Da Serra do Rio do Rastro (16517623247)",
+   "by": "Otávio Nogueira from Fortaleza, BR",
+   "licence": "CC BY 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Estrada_Da_Serra_do_Rio_do_Rastro_(16517623247).jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f15197833-960.jpg",
+   "files": [
+    "photo-f15197833-500.jpg",
+    "photo-f15197833-960.jpg"
+   ],
+   "id": "f15197833",
+   "alt": "Motorcycle touring Santa Catarina, Brazil",
+   "by": "https://www.flickr.com/people/danielpgauer/",
+   "licence": "CC BY 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Motorcycle_touring_Santa_Catarina,_Brazil.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f61873805.jpg",
+   "files": [
+    "photo-f61873805-500.jpg",
+    "photo-f61873805-960.jpg",
+    "photo-f61873805.jpg"
+   ],
+   "id": "f61873805",
+   "alt": "Man wearing motorcycle helmet (Unsplash)",
+   "by": "Cameron Kirby ckirby",
+   "licence": "CC0",
+   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Man_wearing_motorcycle_helmet_(Unsplash).jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f77418356.jpg",
+   "files": [
+    "photo-f77418356-500.jpg",
+    "photo-f77418356-960.jpg",
+    "photo-f77418356.jpg"
+   ],
+   "id": "f77418356",
+   "alt": "The project's workshop is found in Poblenou",
+   "by": "Demano Barcelona",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:The_project%27s_workshop_is_found_in_Poblenou.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f94683916-960.jpg",
+   "files": [
+    "photo-f94683916-500.jpg",
+    "photo-f94683916-960.jpg"
+   ],
+   "id": "f94683916",
+   "alt": "MotoEqipments HelmetBootsJacketAndGloves",
+   "by": "サフィル",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:MotoEqipments_HelmetBootsJacketAndGloves.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f15196119-960.jpg",
+   "files": [
+    "photo-f15196119-500.jpg",
+    "photo-f15196119-960.jpg"
+   ],
+   "id": "f15196119",
+   "alt": "Motorcycle touring Great Britain",
+   "by": "https://www.flickr.com/people/rainerebert/",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Motorcycle_touring_Great_Britain.jpg",
+   "source": "Wikimedia Commons"
+  }
+ ]
+}
