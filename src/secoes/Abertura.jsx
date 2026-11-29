@@ -1,29 +1,36 @@
+// Foto provisória (Serra do Rio do Rastro, SC, Wikimedia Commons). Trocar pela foto própria da Muse:
+// uma mulher na garupa ou pilotando na serra, com espaço calmo à esquerda para o texto.
 export default function Abertura() {
   return (
-    <section className="abertura" id="inicio" aria-labelledby="titulo">
-      <div className="abertura-curvas" aria-hidden="true" />
-      <div className="wrap abertura-grade">
-        <div className="abertura-texto entra">
-          <p className="olho">Da garupa ao mundo.</p>
-          <h1 id="titulo">
-            A calça de mototurismo <em>feita para mulheres.</em>
-          </h1>
-          <p className="abertura-sub">
-            Pensada para a garupa e para quem pilota, com proteção que vai ser ensaiada pela norma europeia EN 17092
-            e um caimento que entra no restaurante com você.
-          </p>
-          <div className="abertura-acoes">
-            <a href="#lista" className="botao botao-ipe">Entrar na lista de espera</a>
-            <a href="#projeto" className="link-seta">Conhecer o projeto</a>
+    <section className="hero hero--photo" data-enter data-calm="left" aria-labelledby="titulo">
+      <img
+        className="hero__bg"
+          src="/fotos/serra-1600.webp"
+          srcSet="/fotos/serra-960.webp 960w, /fotos/serra-1600.webp 1600w, /fotos/serra-1920.webp 1920w"
+          sizes="(max-width: 639px) 188vw, 100vw"
+          width="1920"
+          height="1200"
+          alt="Estrada em curvas descendo a Serra do Rio do Rastro, entre encostas de mata"
+          style={{ '--ly-pos': '70% 55%', '--ly-pos-phone': '78% 50%' }}
+          fetchPriority="high"
+          decoding="async"
+          data-phone-fill=""
+          data-source="stand-in"
+          data-subject="serra"
+        />
+      <div className="wrap">
+        <div className="hero-text">
+          <div className="hero__text">
+            <h1 id="titulo">Roupas de mototurismo feminino</h1>
+            <p className="hero__lead">
+              A primeira peça é uma calça provada na garupa e pilotando, ensaiada pela norma EN 17092.
+              Primeiro lote em julho de 2027.
+            </p>
+            <div className="btn-row">
+              <a className="btn btn--primary" href="#lista">Entrar na lista de espera</a>
+              <a className="btn btn--secondary" href="#calca">Ver a ficha da calça</a>
+            </div>
           </div>
-          <p className="abertura-fato">
-            <span className="ponto" aria-hidden="true" />
-            Lançamento previsto para julho de 2027. Quem está na lista tem prioridade no Lote Fundadoras.
-          </p>
-        </div>
-        <div className="abertura-visual entra entra-2" aria-hidden="true">
-          <img src="/marca/objeto-01-morro-areia.svg" alt="" className="relevo relevo-grande" />
-          <img src="/marca/objeto-02-serra-areia.svg" alt="" className="relevo relevo-pequeno" />
         </div>
       </div>
     </section>

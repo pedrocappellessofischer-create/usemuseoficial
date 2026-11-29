@@ -11,7 +11,7 @@ const OPCOES = [
 
 function Campo({ id, rotulo, opcional, erro, ...props }) {
   return (
-    <div className="campo">
+    <div className="field">
       <label htmlFor={id}>
         {rotulo}
         {opcional && <span className="opcional"> (opcional)</span>}
@@ -23,7 +23,7 @@ function Campo({ id, rotulo, opcional, erro, ...props }) {
         aria-describedby={erro ? `${id}-erro` : undefined}
         {...props}
       />
-      {erro && <p className="erro" id={`${id}-erro`}>{erro}</p>}
+      {erro && <p className="field__error" id={`${id}-erro`}>{erro}</p>}
     </div>
   )
 }
@@ -74,19 +74,18 @@ export default function Formulario({ endpoint = import.meta.env.VITE_ENDPOINT, f
 
   if (estado === 'feito' || estado === 'repetido') {
     return (
-      <div className="form-cartao obrigada" role="status">
-        <span className="ponto" aria-hidden="true" />
-        <h3>{estado === 'feito' ? 'Pronto, você está na lista.' : 'Você já estava na lista.'}</h3>
+      <div className="formulario obrigada" role="status">
+        <h3 className="t-card">{estado === 'feito' ? 'Pronto, você está na lista.' : 'Você já estava na lista.'}</h3>
         <p>
-          Quando as datas do teste nos encontros de moto estiverem fechadas, você fica sabendo antes de todo mundo.
-          Até lá, a gente só escreve se tiver novidade de verdade.
+          Quando as datas da prova nos encontros de moto estiverem fechadas, você recebe antes de todo mundo.
+          Até lá, só escrevemos se houver data nova.
         </p>
       </div>
     )
   }
 
   return (
-    <form className="form-cartao" onSubmit={aoEnviar} noValidate>
+    <form className="formulario" onSubmit={aoEnviar} noValidate>
       <Campo id="nome" rotulo="Nome" autoComplete="name" value={dados.nome} onChange={muda('nome')} erro={erros.nome} />
       <Campo
         id="email" rotulo="E-mail" type="email" inputMode="email" autoComplete="email"
@@ -95,7 +94,7 @@ export default function Formulario({ endpoint = import.meta.env.VITE_ENDPOINT, f
       <div className="campos-dupla">
         <Campo
           id="whatsapp" rotulo="WhatsApp" opcional type="tel" inputMode="tel" autoComplete="tel"
-          placeholder="(11) 99999-9999" value={dados.whatsapp} onChange={muda('whatsapp')} erro={erros.whatsapp}
+          value={dados.whatsapp} onChange={muda('whatsapp')} erro={erros.whatsapp}
         />
         <Campo
           id="cidade" rotulo="Cidade" autoComplete="address-level2"
@@ -103,7 +102,7 @@ export default function Formulario({ endpoint = import.meta.env.VITE_ENDPOINT, f
         />
       </div>
 
-      <fieldset className="campo" aria-describedby={erros.perfil ? 'perfil-erro' : undefined}>
+      <fieldset className="field opcoes-campo" aria-describedby={erros.perfil ? 'perfil-erro' : undefined}>
         <legend>Na moto, você…</legend>
         <div className="opcoes">
           {OPCOES.map((o) => (
@@ -117,7 +116,7 @@ export default function Formulario({ endpoint = import.meta.env.VITE_ENDPOINT, f
             </label>
           ))}
         </div>
-        {erros.perfil && <p className="erro" id="perfil-erro">{erros.perfil}</p>}
+        {erros.perfil && <p className="field__error" id="perfil-erro">{erros.perfil}</p>}
       </fieldset>
 
       {/* Campo armadilha contra robôs: escondido de pessoas e leitores de tela. */}
@@ -126,7 +125,7 @@ export default function Formulario({ endpoint = import.meta.env.VITE_ENDPOINT, f
         <input id="site" name="site" tabIndex={-1} autoComplete="off" value={dados.site} onChange={muda('site')} />
       </div>
 
-      <div className="campo consentimento">
+      <div className="field consentimento">
         <label className="caixa" htmlFor="consentimento">
           <input
             type="checkbox" id="consentimento" checked={dados.consentimento} onChange={muda('consentimento')}
@@ -137,17 +136,20 @@ export default function Formulario({ endpoint = import.meta.env.VITE_ENDPOINT, f
             Autorizo a Muse a guardar estes dados para me avisar sobre o lançamento. Posso pedir para sair quando quiser.
           </span>
         </label>
-        {erros.consentimento && <p className="erro" id="consentimento-erro">{erros.consentimento}</p>}
+        {erros.consentimento && <p className="field__error" id="consentimento-erro">{erros.consentimento}</p>}
       </div>
 
-      <button className="botao botao-ipe" type="submit" disabled={estado === 'enviando'}>
-        {estado === 'enviando' ? 'Entrando na lista…' : 'Entrar na lista'}
-      </button>
+      <div className="btn-row">
+        <button className="btn btn--primary" type="submit" disabled={estado === 'enviando'}>
+          {estado === 'enviando' ? 'Enviando…' : 'Entrar na lista de espera'}
+        </button>
+      </div>
       {estado === 'falhou' && (
-        <p className="erro erro-geral" role="alert">
+        <p className="field__error erro-geral" role="alert">
           Não conseguimos registrar agora. Tente de novo em instantes.
         </p>
       )}
+      <p className="t-small muted">Só escrevemos quando houver data nova de prova ou de lançamento.</p>
     </form>
   )
 }

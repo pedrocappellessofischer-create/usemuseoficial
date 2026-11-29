@@ -1,0 +1,56 @@
+/* CSS da página: só o que fica dentro das fotos e do formulário, que o sistema em /kit não traz.
+   Todo o resto (grade, tipos, botões, seções, menu, rodapé) vem de /kit/system.css e /kit/layout/layout.css. */
+
+/* O React monta tudo dentro de #root; para o sistema, o cabeçalho, o main e o rodapé ficam direto no body. */
+#root { display: contents; }
+
+/* O nome no fecho: minúsculas sem corte em cima. */
+.close--word .close__word { line-height: 1; padding-top: .06em; }
+
+.nav__marca { width: auto; height: 28px; }
+
+/* A escolha: as duas fotos lado a lado, na mesma altura. */
+.par { margin-top: var(--s-7); }
+.par > .frame { --ratio: 0px; height: min(400px, 44svh); }
+@media (max-width: 639px) { .par > .frame { height: auto; --ratio: 125%; } .par > .frame + .frame { margin-top: var(--s-4); } }
+/* No celular a ficha técnica ocupa duas telas: a foto dos moldes fica mais alta. */
+@media (max-width: 639px) { #calca .frame--split { --ratio: 125%; } }
+/* No computador a foto dos moldes acompanha a altura da tela, sem sobra embaixo da ficha. */
+@media (min-width: 1024px) { #calca .frame--split { --ratio: 0px; height: min(660px, calc(100svh - 240px)); } }
+
+/* Calendário: três datas, cada uma com a sua foto. */
+.etapa__foto { --ratio: 0px; height: min(340px, 38svh); margin-bottom: var(--s-3); }
+.etapas { margin-top: var(--s-7); row-gap: var(--s-6); }
+.etapas li { display: grid; gap: var(--s-2); align-content: start; }
+.etapas .t-label { color: var(--ink); opacity: .78; }
+@media (max-width: 639px) { .etapa__foto { height: 220px; } .etapas { margin-top: var(--s-5); row-gap: var(--s-6); } }
+
+/* Formulário da lista: o mesmo desenho do booking-form do sistema, com a lógica própria em React. */
+.formulario {
+  --error: color-mix(in oklab, #d92d20 72%, var(--ink));
+  display: grid; gap: var(--s-4); padding: var(--s-7); background: var(--g-alt, var(--surface)); border-radius: var(--r-lg);
+}
+.formulario .field input { background: #fffdf9; }
+.campos-dupla { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-4); }
+.opcional { font-weight: 400; color: var(--muted); }
+.opcoes-campo { border: 0; margin: 0; padding: 0; min-width: 0; }
+.opcoes-campo legend { padding: 0; margin-bottom: var(--s-2); }
+.opcoes { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.opcao { position: relative; cursor: pointer; }
+.opcao input { position: absolute; left: 0; bottom: 0; width: 1px; height: 1px; opacity: 0; margin: 0; }
+.opcao span {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s-4); border-radius: 999px;
+  border: 1px solid var(--line-strong); background: #fffdf9; font-size: var(--t-small); font-weight: 500;
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+}
+.opcao:hover span { border-color: var(--ink); }
+.opcao input:checked + span { background: var(--action); border-color: var(--action); color: var(--action-ink); }
+.opcao input:focus-visible + span { outline: 2px solid var(--action); outline-offset: 2px; }
+.opcao input[aria-invalid='true'] + span { border: 2px solid var(--error); }
+.caixa { display: flex; gap: var(--s-3); align-items: flex-start; font-weight: 400; line-height: 1.5; cursor: pointer; }
+.caixa input { width: 22px; height: 22px; margin: 1px 0 0; flex: none; accent-color: var(--action); cursor: pointer; }
+.formulario .btn-row .btn { width: 100%; }
+.erro-geral { padding: var(--s-3); border-radius: var(--r-sm); background: color-mix(in oklab, var(--error) 10%, var(--bg)); }
+.armadilha { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.obrigada { align-content: start; }
+@media (max-width: 639px) { .formulario { padding: var(--s-5); } .campos-dupla { grid-template-columns: 1fr; } }
